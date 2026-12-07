@@ -1,0 +1,8 @@
+Node uses three mechanisms under the hood
+OS async I/O (sockets, pipes) : 
+ libuv registers the file descriptor with epoll/kqueue/IOCP; no threads, notified when ready.
+ Thread pool (4 threads: fs, dns.lookup, crypto, zlib) : blocking syscalls run on a pool thread while your JS continues.
+Timers (setTimeout, setImmediate) :
+ a heap in the loop itself.
+ Whichever path is used, the call returns immediately and the callback runs later on the event loop. 
+ async/await is just sugar over that: it parks a closure in the microtask queue and unwinds the stack. 

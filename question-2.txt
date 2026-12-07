@@ -1,0 +1,2 @@
+
+libuv is a C library used by Node.js to provide asynchronous I/O operations, the Event Loop , and a worker thread Pool.

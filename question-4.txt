@@ -1,0 +1,11 @@
+Call stack :
+ what's running now. LIFO: functions pushed as called, popped when they return. 
+ Single-threaded; whatever is on top is executing.
+
+Event queue (more precisely:
+ macrotask queues, one per loop phase) : what's ready to run next. 
+ Callbacks from timers, I/O, setImmediate, waiting for the stack to empty.
+
+Event loop : 
+the scheduler that connects them. It checks whether the stack is empty, pulls the next callback from the relevant phase queue,
+and pushes it onto the stack. Then repeats forever.

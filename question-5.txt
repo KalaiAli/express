@@ -1,0 +1,3 @@
+Thread Pool is a group of background threads provided by libuv that can execute  certain 
+operations  without blocking the main JavaScript thread.
+by default it contain 4 workers threads.

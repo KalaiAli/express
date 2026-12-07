@@ -1,0 +1,7 @@
+The event loop is a mechanism that coordinates when asynchronous callbacks as executed on the main JavaScript thread.
+
+
+1 V8 execute JavaScript.
+2 the call stack tracks currently executing JavaScript functions.
+3 the libuv manages asynchronous operations and the event Loop.
+4 The event Loop processes callbacks when they become ready .
